@@ -194,12 +194,6 @@ def map_to_bootstrap_alert(message_tag):
 def get_name_of_class(class_type):
     if hasattr(class_type.__class__, "search_name"):
         return class_type.__class__.search_name
-    elif hasattr(class_type.__class__, "_meta") and hasattr(
-        class_type.__class__._meta, "verbose_name"
-    ):
-        return class_type.__class__._meta.verbose_name
-    else:
-        return class_type.__class__.__name__
 
 
 @register.filter
