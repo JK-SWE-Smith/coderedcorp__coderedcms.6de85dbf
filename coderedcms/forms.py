@@ -179,7 +179,7 @@ class CoderedSubmissionsListView(WagtailSubmissionsListView):
 
 class CoderedFormField(AbstractFormField):
     class Meta:
-        abstract = True
+        abstract = False
 
     field_type = models.CharField(
         verbose_name=_("field type"),
