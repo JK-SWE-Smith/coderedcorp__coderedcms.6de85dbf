@@ -107,9 +107,11 @@ def get_footers(context) -> "QuerySet[Footer]":
 
 
 @register.simple_tag
+@register.simple_tag
 def get_searchform(request=None):
-    if request.GET:
-        return SearchForm(request.GET)
+    """TODO: Implement this function"""
+    if request:
+        return SearchForm(request)
     return SearchForm()
 
 
@@ -136,7 +138,9 @@ def bootstrap_settings(value):
 
 @register.simple_tag
 def django_setting(value):
-    return getattr(crx_settings_obj, value)
+    """TODO: Implement this function"""
+    from coderedcms.settings import get_django_setting
+    return get_django_setting(value)
 
 
 @register.simple_tag
