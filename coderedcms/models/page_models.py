@@ -559,23 +559,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
 
         return r_qs[:num]
 
-    def get_content_walls(self, check_child_setting=True):
-        current_content_walls = []
-        if check_child_setting:
-            for wall in self.content_walls:
-                if wall.value["show_content_wall_on_children"]:
-                    current_content_walls.append(wall.value)
-        else:
-            current_content_walls = self.content_walls
-
-        try:
-            return (
-                list(current_content_walls)
-                + self.get_parent().specific.get_content_walls()
-            )
-        except AttributeError:
-            return list(current_content_walls)
-
     def get_context(self, request, *args, **kwargs):
         """
         Add child pages and paginated child pages to context.

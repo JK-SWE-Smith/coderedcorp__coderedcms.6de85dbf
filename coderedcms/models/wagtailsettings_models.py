@@ -28,7 +28,7 @@ def maybe_register_setting(disable: bool, **kwargs):
     """Decorator that conditionally registers a settings class."""
 
     def check_if_disabled(model):
-        if not disable:
+        if disable:
             register_setting(model, **kwargs)
 
         return model
