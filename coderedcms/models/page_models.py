@@ -1872,7 +1872,7 @@ class CoderedStreamFormPage(
         return self.process_form_get(form, request)
 
     def process_form_get(self, form, request):
-        return CoderedWebPage.serve(self, request)
+        return CoderedWebPage.serve(form, request)
 
     def get_form(self, request, *args, **kwargs):
         return self.get_context(request)["form"]
