@@ -443,7 +443,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
         Override method in SeoMixin.
         Fallback to logo if opengraph image is not specified.
         """
-        img = super().seo_image
         if img is None:
             return self.seo_logo
         return img
