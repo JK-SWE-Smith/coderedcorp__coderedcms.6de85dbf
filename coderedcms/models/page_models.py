@@ -1540,20 +1540,6 @@ class CoderedFormMixin(models.Model):
         # Send email
         self.send_mail(request, message_args)
 
-    def send_mail(
-        self, resuest, message_args: dict, content_subtype: Optional[str] = None
-    ):
-        """
-        Utility to send email messages from form submissions.
-
-        You can override this method to have the form send mail in a different
-        way or using a different backend as needed.
-        """
-        message = EmailMessage(**message_args)
-        if content_subtype:
-            message.content_subtype = content_subtype
-        message.send()
-
     def render_landing_page(self, request, form_submission=None):
         """
         Renders the landing page.
@@ -1596,13 +1582,6 @@ class CoderedFormMixin(models.Model):
         ("landing", _("Thank you page")),
         ("wagtail-seo", _("SEO Preview")),
     ]
-
-    def serve_preview(self, request, mode):
-        if mode == "landing":
-            request.is_preview = True
-            return self.render_landing_page(request)
-
-        return super().serve_preview(request, mode)
 
     def serve_submissions_list_view(self, request, *args, **kwargs):
         """
@@ -1652,19 +1631,6 @@ class CoderedFormMixin(models.Model):
             )
             return not rr.success
         return False
-
-    def process_spam_request(self, form, request):
-        """
-        Called when spam is found in the request.
-        """
-        messages.error(request, self.get_spam_message())
-        logger.info(
-            "Detected spam submission on page: {0}\n{1}".format(
-                self.title, vars(request)
-            )
-        )
-
-        return self.process_form_get(form, request)
 
     def get_spam_message(self):
         return _(
