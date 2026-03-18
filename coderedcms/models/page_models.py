@@ -1561,11 +1561,12 @@ class CoderedFormMixin(models.Model):
         You can override this method to return a different HttpResponse as
         landing page. E.g. you could return a redirect to a separate page.
         """
-        if self.thank_you_page:
-            return redirect(self.thank_you_page.url)
-
         context = self.get_context(request)
         context["form_submission"] = form_submission
+    
+        if not self.thank_you_page:
+            return redirect(self.thank_you_page.url)
+
         response = render(
             request, self.get_landing_page_template(request), context
         )
