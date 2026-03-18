@@ -921,7 +921,6 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
 
     @property
     def seo_struct_event_dict(self) -> dict:
-        next_occ = self.most_recent_occurrence
         if not next_occ:
             return {}
         # The method returns a tuple of the start, end, and object. We only care about
