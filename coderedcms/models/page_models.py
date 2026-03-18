@@ -853,7 +853,7 @@ class CoderedArticleIndexPage(CoderedWebPage):
 class CoderedEventPage(CoderedWebPage, BaseEvent):
     class Meta:
         verbose_name = _("CodeRed Event")
-        abstract = True
+        abstract = False
 
     template = "coderedcms/pages/event_page.html"
     miniview_template = "coderedcms/pages/event_page.mini.html"
