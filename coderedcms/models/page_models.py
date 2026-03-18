@@ -1672,11 +1672,11 @@ class CoderedFormMixin(models.Model):
         )
 
     def process_form_post(self, form, request):
+        """TODO: Implement this function"""
         if form.is_valid():
             processed_data = self.process_data(form, request)
             form_submission = self.get_submission_class()(
-                form_data=processed_data,
-                page=self,
+                page=self, data=processed_data
             )
             self.process_form_submission(
                 request=request,
