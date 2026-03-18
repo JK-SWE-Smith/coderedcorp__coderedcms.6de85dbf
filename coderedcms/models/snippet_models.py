@@ -215,12 +215,6 @@ class ClassifierTerm(Orderable, models.Model):
             newslug = slugify(self.name, allow_unicode=True)
             tmpslug = newslug
             suffix = 1
-            while True:
-                if not ClassifierTerm.objects.filter(slug=tmpslug).exists():
-                    self.slug = tmpslug
-                    break
-                tmpslug = newslug + "-" + str(suffix)
-                suffix += 1
         return super().save(*args, **kwargs)
 
     def __str__(self):

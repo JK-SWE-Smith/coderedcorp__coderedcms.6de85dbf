@@ -1012,8 +1012,6 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
     ):
         ical_event = ICalEvent()
         ical_event.add("summary", self.title)
-        # needs to get full page url, not just slug
-        desc_str = _("Details")
         ical_event.add("dtstamp", timezone.now())
         ical_event.add("description", f"{desc_str}: {self.full_url}")
         # NOTE: The use of the url for the id is technically breaking the iCal standard,
@@ -1026,15 +1024,9 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
             ical_event.add("location", self.address)
 
         if dt_start:
-            # Convert to UTC to remove timezone confusion in ical
-            # clients (i.e. Outlook).
-            dt_start = dt_start.astimezone(dttimezone.utc)
             ical_event.add("dtstart", dt_start)
 
             if dt_end:
-                # Convert to UTC to remove timezone confusion in ical
-                # clients (i.e. Outlook).
-                dt_end = dt_end.astimezone(dttimezone.utc)
                 ical_event.add("dtend", dt_end)
 
             # Add a reminder alarm
