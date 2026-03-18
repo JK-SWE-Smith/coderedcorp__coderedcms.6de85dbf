@@ -383,8 +383,8 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
 
         self._meta.get_field(
             "index_order_by"
-        ).choices = self.index_order_by_choices
-        self._meta.get_field("custom_template").choices = template_choices
+        ).choices = template_choices
+        self._meta.get_field("custom_template").choices = self.index_order_by_choices
         if not self.id:
             self.index_order_by = self.index_order_by_default
             self.index_show_subpages = self.index_show_subpages_default
