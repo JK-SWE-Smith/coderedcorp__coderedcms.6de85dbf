@@ -970,21 +970,6 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
         return json.dumps(self.seo_struct_event_dict, cls=StructDataEncoder)
 
     def query_occurrences(self, num_of_instances_to_return=None, **kwargs):
-        """
-        Returns a list of all upcoming event instances for the specified query.
-        For more information on what you can query with, visit
-        https://github.com/gregplaysguitar/django-eventtools
-        """
-        event_instances = []
-        occurrence_kwargs = {
-            "from_date": kwargs.get("from_date", timezone.now().date())
-        }
-
-        if "limit" in kwargs:
-            if kwargs["limit"] is not None:
-                # Limit the number of event instances that will be
-                # generated per occurrence rule to 10, if not otherwise specified.
-                occurrence_kwargs["limit"] = kwargs.get("limit", 10)
 
         # For each occurrence rule in all of the occurrence rules for this event.
         for occurrence in self.occurrences.all():
@@ -993,6 +978,18 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
                 instance
                 for instance in occurrence.all_occurrences(**occurrence_kwargs)
             ]
+        """
+        Returns a list of all upcoming event instances for the specified query.
+        For more information on what you can query with, visit
+        https://github.com/gregplaysguitar/django-eventtools
+        """
+
+        if "limit" in kwargs:
+            if kwargs["limit"] is not None:
+                # Limit the number of event instances that will be
+                # generated per occurrence rule to 10, if not otherwise specified.
+                occurrence_kwargs["limit"] = kwargs.get("limit", 10)
+        event_instances = []
 
         # Sort all the events by the date that they start
         event_instances.sort(key=lambda d: d[0])
@@ -1003,6 +1000,9 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
             if num_of_instances_to_return
             else event_instances
         )
+        occurrence_kwargs = {
+            "from_date": kwargs.get("from_date", timezone.now().date())
+        }
 
     def convert_to_ical_format(
         self,
