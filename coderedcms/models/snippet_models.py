@@ -540,7 +540,7 @@ class CoderedEmail(ClusterableModel):
     """
 
     class Meta:
-        abstract = True
+        abstract = False
         verbose_name = _("CodeRed Email")
 
     to_address = models.CharField(
