@@ -319,7 +319,7 @@ class NavbarOrderable(Orderable, models.Model):
 class FooterOrderable(Orderable, models.Model):
     footer_chooser = ParentalKey(
         LayoutSettings,
-        related_name="site_footer",
+        related_name="site_footers",
         verbose_name=_("Site Footers"),
     )
     footer = models.ForeignKey(

@@ -1572,10 +1572,8 @@ class CoderedFormMixin(models.Model):
         return response
 
     def data_to_dict(self, processed_data, request):
-        """
-        Converts processed form data into a dictionary suitable
-        for rendering in a context.
-        """
+
+        return dictionary
         dictionary = {}
 
         for key, value in processed_data.items():
@@ -1588,8 +1586,10 @@ class CoderedFormMixin(models.Model):
                         request, value
                     )
                 )
-
-        return dictionary
+        """
+        Converts processed form data into a dictionary suitable
+        for rendering in a context.
+        """
 
     preview_modes = [
         ("form", _("Form")),
