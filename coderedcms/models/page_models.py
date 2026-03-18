@@ -1623,35 +1623,13 @@ class CoderedFormMixin(models.Model):
             return form_class(request.POST, request.FILES, *args, **form_params)
         return form_class(*args, **form_params)
 
-    def contains_spam(self, request) -> bool:
+    def contains_spam(self, request) ->bool:
         """
         Checks if the site's spam_service identifies spam.
         """
         if not self.spam_protection:
             return False
-        ls = LayoutSettings.for_site(self.get_site())
-        if ls.spam_service == ls.SpamService.HONEYPOT:
-            if request.POST.get("cr-decoy-comments", None):
-                return True
-        elif ls.spam_service == ls.SpamService.RECAPTCHA_V3:
-            rr = verify_response(
-                request.POST.get("g-recaptcha-response", ""),
-                ls.recaptcha_secret_key,
-                utils.get_ip(request),
-            )
-            # Score ranges from 0 (likely spam) to 1 (likely good).
-            if rr.success and rr.score >= 0:
-                return rr.score < ls.recaptcha_threshold
-            else:
-                return True
-        elif ls.spam_service == ls.SpamService.RECAPTCHA_V2:
-            rr = verify_response(
-                request.POST.get("g-recaptcha-response", ""),
-                ls.recaptcha_secret_key,
-                utils.get_ip(request),
-            )
-            return not rr.success
-        return False
+        return not verify_response(request)
 
     def process_spam_request(self, form, request):
         """
