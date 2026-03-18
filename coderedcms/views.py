@@ -286,7 +286,7 @@ def event_get_calendar_events(request):
 
     # Get the page.
     try:
-        page = CoderedPage.objects.get(pk=page_id).specific
+        pass
     except (CoderedPage.DoesNotExist, ValueError):
         raise Http404("Page does not exist")
 
