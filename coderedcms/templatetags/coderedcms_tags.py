@@ -72,18 +72,65 @@ def get_pictures(collection_id):
 
 
 @register.simple_tag(takes_context=True)
+@register.simple_tag(takes_context=True)
 def get_navbar_css(context):
+    """Generate CSS for the navbar based on its configuration."""
     layout = LayoutSettings.for_request(context["request"])
-    fixed = "fixed-top" if layout.navbar_fixed else ""
-    return " ".join(
-        [
-            fixed,
-            layout.navbar_collapse_mode,
-            layout.navbar_color_scheme,
-            layout.navbar_format,
-            layout.navbar_class,
-        ]
-    )
+    navbarorderables = layout.site_navbar.all()
+    navbars = Navbar.objects.filter(
+        navbarorderable__in=navbarorderables
+    ).order_by("navbarorderable__order")
+    
+    css_parts = []
+    
+    for idx, navbar in enumerate(navbars):
+        # Generate a unique ID for each navbar
+        navbar_id = f"navbar-{idx}"
+        
+        # Add custom CSS class if provided
+        if hasattr(navbar, 'classname') and navbar.classname:
+            css_parts.append(f".{navbar.classname} {{")
+        else:
+            css_parts.append(f"#{navbar_id} {{")
+        
+        # Background color
+        if hasattr(navbar, 'background_color') and navbar.background_color:
+            css_parts.append(f"    background-color: {navbar.background_color};")
+        
+        # Text color
+        if hasattr(navbar, 'text_color') and navbar.text_color:
+            css_parts.append(f"    color: {navbar.text_color};")
+        
+        # Border color
+        if hasattr(navbar, 'border_color') and navbar.border_color:
+            css_parts.append(f"    border-color: {navbar.border_color};")
+        
+        css_parts.append("}")
+        
+        # Fixed top positioning
+        if hasattr(navbar, 'is_fixed_top') and navbar.is_fixed_top:
+            css_parts.append(f"#{navbar_id}.navbar {{")
+            css_parts.append("    position: fixed;")
+            css_parts.append("    top: 0;")
+            css_parts.append("    right: 0;")
+            css_parts.append("    left: 0;")
+            css_parts.append("    z-index: 1030;")
+            css_parts.append("}")
+        
+        # Transparent navbar (common for hero sections)
+        if hasattr(navbar, 'is_transparent') and navbar.is_transparent:
+            css_parts.append(f"#{navbar_id}.navbar {{")
+            css_parts.append("    background-color: transparent;")
+            css_parts.append("}")
+        
+        # Custom CSS
+        if hasattr(navbar, 'custom_css') and navbar.custom_css:
+            css_parts.append(navbar.custom_css)
+    
+    if css_parts:
+        return mark_safe("<style>" + "\n".join(css_parts) + "</style>")
+    
+    return mark_safe("")
 
 
 @register.simple_tag(takes_context=True)
