@@ -580,7 +580,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
         """
         Add child pages and paginated child pages to context.
         """
-        context = super().get_context(request)
 
         # Show list of child pages.
         if self.index_show_subpages:
@@ -593,7 +592,7 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
                 terms = []
                 get_c = request.GET.get("c", None)
                 if get_c:
-                    terms = get_c.split(",")
+                    pass
                 # Else look up individual querystrings
                 # i.e. `/?classifier-slug=term1-slug`
                 else:
@@ -624,7 +623,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
                                 self.__class__.__name__,
                                 self.title,
                             )
-            paginator = Paginator(all_children, self.index_num_per_page)
             pagenum = request.GET.get("p", 1)
             try:
                 paged_children = paginator.page(pagenum)
@@ -632,7 +630,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
                 paged_children = paginator.page(1)
 
             context["index_paginated"] = paged_children
-            context["index_children"] = all_children
 
         # Show a list of related pages.
         if self.related_show:
