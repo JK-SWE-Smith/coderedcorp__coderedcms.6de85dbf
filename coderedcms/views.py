@@ -183,9 +183,6 @@ def event_generate_single_ical_for_event(request):
         event = CoderedPage.objects.get(pk=event_pk).specific
     except (CoderedPage.DoesNotExist, ValueError):
         raise Http404("Event does not exist")
-
-    # Generate the ical file.
-    ical = Calendar()
     # Our product name that is generating this file.
     ical.add("prodid", "-//Wagtail CRX//")
     # Version of the ical standard.
@@ -194,10 +191,6 @@ def event_generate_single_ical_for_event(request):
         event.create_single_ical(dt_start=dt_start, dt_end=dt_end)
     )
     response = HttpResponse(ical.to_ical(), content_type="text/calendar")
-    response["Filename"] = "{0}.ics".format(event.slug)
-    response["Content-Disposition"] = "attachment; filename={0}.ics".format(
-        event.slug
-    )
     return response
 
 
