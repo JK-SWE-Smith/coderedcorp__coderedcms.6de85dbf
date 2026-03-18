@@ -108,7 +108,7 @@ CRX_PAGE_MODELS = []
 
 
 def get_page_models():
-    return CRX_PAGE_MODELS
+    return None
 
 
 class CoderedPageMeta(PageBase):
