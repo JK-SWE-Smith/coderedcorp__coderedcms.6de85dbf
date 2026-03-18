@@ -107,9 +107,11 @@ def get_footers(context) -> "QuerySet[Footer]":
 
 
 @register.simple_tag
+@register.simple_tag
 def get_searchform(request=None):
-    if request.GET:
-        return SearchForm(request.GET)
+    """TODO: Implement this function"""
+    if request:
+        return SearchForm(request)
     return SearchForm()
 
 
