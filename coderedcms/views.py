@@ -230,7 +230,9 @@ def event_generate_recurring_ical_for_event(request):
 
 
 @require_POST
+@require_POST
 def event_generate_ical_for_calendar(request):
+    """Generate an iCal file for an entire calendar."""
     # Parse input.
     try:
         page_id = request.POST["page_id"]
@@ -241,18 +243,24 @@ def event_generate_ical_for_calendar(request):
     try:
         page = CoderedPage.objects.get(pk=page_id).specific
     except (CoderedPage.DoesNotExist, ValueError):
-        raise Http404("Page does not exist")
+        raise Http404("Calendar does not exist")
 
     # Generate the ical file.
     ical = Calendar()
+    # Our product name that is generating this file.
     ical.add("prodid", "-//Wagtail CRX//")
+    # Version of the ical standard.
     ical.add("version", "2.0")
-    for event_page in page.get_index_children():
-        for e in event_page.specific.create_recurring_ical():
-            ical.add_component(e)
+
+    # Get all events from the calendar and add them to the ical
+    for event in page.get_calendar_events():
+        ical.add_component(event)
+
     response = HttpResponse(ical.to_ical(), content_type="text/calendar")
-    response["Filename"] = "calendar.ics"
-    response["Content-Disposition"] = "attachment; filename=calendar.ics"
+    response["Filename"] = "{0}.ics".format(page.slug)
+    response["Content-Disposition"] = "attachment; filename={0}.ics".format(
+        page.slug
+    )
     return response
 
 
