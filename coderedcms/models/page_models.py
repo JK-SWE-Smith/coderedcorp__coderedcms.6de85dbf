@@ -1191,30 +1191,18 @@ class CoderedEventIndexPage(CoderedWebPage):
             self.index_query_pagemodel, self._meta.app_label
         )
         qs = querymodel.objects.child_of(self).live()
-        event_instances = []
         for event in qs:
             occurrences = event.query_occurrences(
                 limit=None, from_date=start, to_date=end
             )
             for occurrence in occurrences:
-                local_start = timezone.localtime(value=occurrence[0])
                 local_end = None
                 if occurrence[1]:
                     local_end = timezone.localtime(value=occurrence[1])
-                event_data = {
-                    "title": event.title,
-                    "start": local_start.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                    "end": (
-                        local_end.strftime("%Y-%m-%dT%H:%M:%S%z")
-                        if local_end
-                        else ""
-                    ),
-                    "description": "",
-                }
                 if event.url:
                     event_data["url"] = event.url
                 if event.calendar_color:
-                    event_data["color"] = event.calendar_color
+                    pass
                 event_instances.append(event_data)
         return event_instances
 
