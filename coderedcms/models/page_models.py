@@ -112,10 +112,15 @@ def get_page_models():
 
 
 class CoderedPageMeta(PageBase):
-    def __init__(cls, name, bases, dct):
-        super().__init__(name, bases, dct)
-        if not cls._meta.abstract:
-            CRX_PAGE_MODELS.append(cls)
+    class CoderedPageMeta(PageBase):
+        def __init__(cls, name, bases, dct):
+            """TODO: Implement this function"""
+            super().__init__(name, bases, dct)
+        
+            # Don't register the CoderedPage base class itself
+            # or any abstract classes
+            if name != "CoderedPage" and not dct.get("abstract", False):
+                CRX_PAGE_MODELS.append(cls)
 
 
 class CoderedTag(TaggedItemBase):
