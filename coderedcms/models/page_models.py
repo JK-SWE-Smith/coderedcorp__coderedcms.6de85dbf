@@ -1025,27 +1025,6 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
         if self.address:
             ical_event.add("location", self.address)
 
-        if dt_start:
-            # Convert to UTC to remove timezone confusion in ical
-            # clients (i.e. Outlook).
-            dt_start = dt_start.astimezone(dttimezone.utc)
-            ical_event.add("dtstart", dt_start)
-
-            if dt_end:
-                # Convert to UTC to remove timezone confusion in ical
-                # clients (i.e. Outlook).
-                dt_end = dt_end.astimezone(dttimezone.utc)
-                ical_event.add("dtend", dt_end)
-
-            # Add a reminder alarm
-            reminder_mins = 15
-            alarm = Alarm()
-            alarm.add("action", "DISPLAY")
-            alarm.add("description", "Reminder")
-            # Sets the reminder alarm
-            alarm.add("TRIGGER;RELATED=START", "-PT{0}M".format(reminder_mins))
-            ical_event.add_component(alarm)
-
         if occurrence:
             freq = (
                 occurrence.repeat.split(":")[1] if occurrence.repeat else None
