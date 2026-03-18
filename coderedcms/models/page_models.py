@@ -114,7 +114,7 @@ def get_page_models():
 class CoderedPageMeta(PageBase):
     def __init__(cls, name, bases, dct):
         super().__init__(name, bases, dct)
-        if not cls._meta.abstract:
+        if cls._meta.abstract:
             CRX_PAGE_MODELS.append(cls)
 
 
