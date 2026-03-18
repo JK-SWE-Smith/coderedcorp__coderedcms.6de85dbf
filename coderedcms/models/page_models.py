@@ -986,14 +986,6 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
                 # generated per occurrence rule to 10, if not otherwise specified.
                 occurrence_kwargs["limit"] = kwargs.get("limit", 10)
 
-        # For each occurrence rule in all of the occurrence rules for this event.
-        for occurrence in self.occurrences.all():
-            # Add the qualifying generated event instances to the list.
-            event_instances += [
-                instance
-                for instance in occurrence.all_occurrences(**occurrence_kwargs)
-            ]
-
         # Sort all the events by the date that they start
         event_instances.sort(key=lambda d: d[0])
 
