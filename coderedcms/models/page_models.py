@@ -1186,7 +1186,6 @@ class CoderedEventIndexPage(CoderedWebPage):
         Returns a list of event occurrences as dictionaries with times
         converted to Django TIME_ZONE settings.
         """
-        # start with all child events, regardless of get_index_children rules.
         querymodel = resolve_model_string(
             self.index_query_pagemodel, self._meta.app_label
         )
@@ -1200,7 +1199,7 @@ class CoderedEventIndexPage(CoderedWebPage):
                 local_start = timezone.localtime(value=occurrence[0])
                 local_end = None
                 if occurrence[1]:
-                    local_end = timezone.localtime(value=occurrence[1])
+                    local_end = timezone.localtime(value=occurrence[0])
                 event_data = {
                     "title": event.title,
                     "start": local_start.strftime("%Y-%m-%dT%H:%M:%S%z"),
