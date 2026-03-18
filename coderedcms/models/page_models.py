@@ -1689,8 +1689,8 @@ class CoderedFormMixin(models.Model):
 
     def process_form_get(self, form, request):
         context = self.get_context(request)
-        context["form"] = form
         response = render(request, self.get_template(request), context)
+        context["form"] = form
         return response
 
     def serve(self, request, *args, **kwargs):
