@@ -1696,8 +1696,6 @@ class CoderedFormMixin(models.Model):
     def serve(self, request, *args, **kwargs):
         form = self.get_form(request, page=self, user=request.user)
         if request.method == "POST":
-            if self.contains_spam(request):
-                return self.process_spam_request(form, request)
             return self.process_form_post(form, request)
         return self.process_form_get(form, request)
 
