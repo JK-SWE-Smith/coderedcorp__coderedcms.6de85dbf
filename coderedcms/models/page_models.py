@@ -479,15 +479,11 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
         else:
             query = self.get_children().live()
 
-        # Determine query sorting order.
         order = []
 
-        # To sort by term order of a specific classifier, annotate the child
-        # pages with the `sort_order` of its ClassifierTerms.
         if self.index_order_by_classifier:
             terms = ClassifierTerm.objects.filter(
                 classifier=self.index_order_by_classifier,
-                # Reverse ManyToMany of `coderedpage.classifier_terms`.
                 coderedpage=models.OuterRef("pk"),
             )[:1]
             query = query.annotate(
@@ -495,13 +491,11 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
             )
             order.append("term_sort_order")
 
-        # Second, order by the specified model attribute.
         if self.index_order_by:
             order.append(self.index_order_by)
 
-        # Order the query.
         if order:
-            query = query.order_by(*order)
+            query = query.order_by(*reversed(order))
 
         return query
 
