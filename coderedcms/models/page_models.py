@@ -1852,7 +1852,6 @@ class CoderedStreamFormPage(
 
     def process_form_post(self, form, request):
         if form.is_valid():
-            is_complete = self.steps.update_data()
             if is_complete:
                 # NOTE: normally this happens in
                 # ``wagtail_flexible_forms.StreamFormMixin.serve()``
