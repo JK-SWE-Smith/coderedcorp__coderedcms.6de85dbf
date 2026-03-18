@@ -1226,153 +1226,69 @@ class CoderedEventOccurrence(Orderable, BaseOccurrence):
 
 
 class CoderedFormMixin(models.Model):
+
+
     class Meta:
         abstract = True
-
     submissions_list_view_class = CoderedSubmissionsListView
     encoder = DjangoJSONEncoder
-
-    # Custom codered fields
-    to_address = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Email form submissions to"),
-        help_text=_(
-            "Optional - email form submissions to this address. "
-            "Separate multiple addresses by comma."
-        ),
-    )
-    reply_address = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Reply-to address"),
-        help_text=_(
-            "Optional - to reply to the submitter, specify the email field here. "
-            "For example, if a form field above is labeled "
-            '"Your Email", enter: {{ your_email }}'
-        ),
-    )
-    subject = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Subject"),
-    )
-    save_to_database = models.BooleanField(
-        default=True,
-        verbose_name=_("Save form submissions"),
-        help_text=_(
-            "Submissions are saved to database and can be exported at any time."
-        ),
-    )
-    thank_you_page = models.ForeignKey(
-        "wagtailcore.Page",
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        verbose_name=_("Thank you page"),
-        help_text=_(
-            "The page users are redirected to after submitting the form."
-        ),
-    )
-    button_text = models.CharField(
-        max_length=255,
-        default=_("Submit"),
-        verbose_name=_("Button text"),
-    )
-    button_style = models.CharField(
-        blank=True,
-        choices=crx_settings.CRX_FRONTEND_BTN_STYLE_CHOICES,
-        default=crx_settings.CRX_FRONTEND_BTN_STYLE_DEFAULT,
-        max_length=255,
-        verbose_name=_("Button style"),
-    )
-    button_size = models.CharField(
-        blank=True,
-        choices=crx_settings.CRX_FRONTEND_BTN_SIZE_CHOICES,
-        default=crx_settings.CRX_FRONTEND_BTN_SIZE_DEFAULT,
-        max_length=255,
-        verbose_name=_("Button Size"),
-    )
-    button_css_class = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Button CSS class"),
-        help_text=_("Custom CSS class applied to the submit button."),
-    )
-    form_css_class = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Form CSS Class"),
-        help_text=_("Custom CSS class applied to <form> element."),
-    )
-    form_id = models.CharField(
-        max_length=255,
-        blank=True,
-        verbose_name=_("Form ID"),
-        help_text=_("Custom ID applied to <form> element."),
-    )
-    form_golive_at = models.DateTimeField(
-        blank=True,
-        null=True,
-        verbose_name=_("Form go live date/time"),
-        help_text=_("Date and time when the FORM goes live on the page."),
-    )
-    form_expire_at = models.DateTimeField(
-        blank=True,
-        null=True,
-        verbose_name=_("Form expiry date/time"),
-        help_text=_(
-            "Date and time when the FORM will no longer be available on the page."
-        ),
-    )
-    spam_protection = models.BooleanField(
-        default=True,
-        verbose_name=_("Spam Protection"),
-        help_text=_(
-            "When enabled, the CMS will filter out spam form submissions for this page."
-        ),
-    )
-
-    body_content_panels = [
-        MultiFieldPanel(
-            [
-                FieldPanel("thank_you_page"),
-                FieldPanel("button_text"),
-                FieldPanel("button_style"),
-                FieldPanel("button_size"),
-                FieldPanel("button_css_class"),
-                FieldPanel("form_css_class"),
-                FieldPanel("form_id"),
-            ],
-            _("Form Settings"),
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("save_to_database"),
-                FieldPanel("to_address"),
-                FieldPanel("reply_address"),
-                FieldPanel("subject"),
-            ],
-            _("Form Submissions"),
-        ),
-    ]
-
-    settings_panels = [
-        MultiFieldPanel(
-            [
-                FieldRowPanel(
-                    [
-                        FieldPanel("form_golive_at"),
-                        FieldPanel("form_expire_at"),
-                    ],
-                    classname="label-above",
-                ),
-            ],
-            _("Form Scheduled Publishing"),
-        ),
-        FieldPanel("spam_protection"),
-    ]
+    to_address = models.CharField(max_length=255, blank=True, verbose_name=
+        _('Email form submissions to'), help_text=_(
+        'Optional - email form submissions to this address. Separate multiple addresses by comma.'
+        ))
+    reply_address = models.CharField(max_length=255, blank=True,
+        verbose_name=_('Reply-to address'), help_text=_(
+        'Optional - to reply to the submitter, specify the email field here. For example, if a form field above is labeled "Your Email", enter: {{ your_email }}'
+        ))
+    subject = models.CharField(max_length=255, blank=True, verbose_name=_(
+        'Subject'))
+    save_to_database = models.BooleanField(default=True, verbose_name=_(
+        'Save form submissions'), help_text=_(
+        'Submissions are saved to database and can be exported at any time.'))
+    thank_you_page = models.ForeignKey('wagtailcore.Page', null=True, blank
+        =True, on_delete=models.SET_NULL, related_name='+', verbose_name=_(
+        'Thank you page'), help_text=_(
+        'The page users are redirected to after submitting the form.'))
+    button_text = models.CharField(max_length=255, default=_('Submit'),
+        verbose_name=_('Button text'))
+    button_style = models.CharField(blank=True, choices=crx_settings.
+        CRX_FRONTEND_BTN_STYLE_CHOICES, default=crx_settings.
+        CRX_FRONTEND_BTN_STYLE_DEFAULT, max_length=255, verbose_name=_(
+        'Button style'))
+    button_size = models.CharField(blank=True, choices=crx_settings.
+        CRX_FRONTEND_BTN_SIZE_CHOICES, default=crx_settings.
+        CRX_FRONTEND_BTN_SIZE_DEFAULT, max_length=255, verbose_name=_(
+        'Button Size'))
+    button_css_class = models.CharField(max_length=255, blank=True,
+        verbose_name=_('Button CSS class'), help_text=_(
+        'Custom CSS class applied to the submit button.'))
+    form_css_class = models.CharField(max_length=255, blank=True,
+        verbose_name=_('Form CSS Class'), help_text=_(
+        'Custom CSS class applied to <form> element.'))
+    form_id = models.CharField(max_length=255, blank=True, verbose_name=_(
+        'Form ID'), help_text=_('Custom ID applied to <form> element.'))
+    form_golive_at = models.DateTimeField(blank=True, null=True,
+        verbose_name=_('Form go live date/time'), help_text=_(
+        'Date and time when the FORM goes live on the page.'))
+    form_expire_at = models.DateTimeField(blank=True, null=True,
+        verbose_name=_('Form expiry date/time'), help_text=_(
+        'Date and time when the FORM will no longer be available on the page.')
+        )
+    spam_protection = models.BooleanField(default=True, verbose_name=_(
+        'Spam Protection'), help_text=_(
+        'When enabled, the CMS will filter out spam form submissions for this page.'
+        ))
+    body_content_panels = [MultiFieldPanel([FieldPanel('thank_you_page'),
+        FieldPanel('button_text'), FieldPanel('button_style'), FieldPanel(
+        'button_size'), FieldPanel('button_css_class'), FieldPanel(
+        'form_css_class'), FieldPanel('form_id')], _('Form Settings')),
+        MultiFieldPanel([FieldPanel('save_to_database'), FieldPanel(
+        'to_address'), FieldPanel('reply_address'), FieldPanel('subject')],
+        _('Form Submissions'))]
+    settings_panels = [MultiFieldPanel([FieldRowPanel([FieldPanel(
+        'form_golive_at'), FieldPanel('form_expire_at')], classname=
+        'label-above')], _('Form Scheduled Publishing')), FieldPanel(
+        'spam_protection')]
 
     @property
     def get_form_id(self):
@@ -1380,179 +1296,113 @@ class CoderedFormMixin(models.Model):
         Returns a suitable HTML element ID.
         """
         if self.form_id:
-            return self.form_id.strip()
-        return f"crx-form-{self.pk}"
+            return self.form_id
+        return "codered-form-{0}".format(self.pk)
 
     @property
     def form_live(self):
         """
         A boolean on whether or not the <form> element should be shown on the page.
         """
-        return (
-            self.form_golive_at is None or self.form_golive_at <= timezone.now()
-        ) and (
-            self.form_expire_at is None or self.form_expire_at >= timezone.now()
-        )
+        now = timezone.now()
+        if self.form_golive_at and now < self.form_golive_at:
+            return False
+        if self.form_expire_at and now > self.form_expire_at:
+            return False
+        return True
 
     def get_landing_page_template(self, request, *args, **kwargs):
-        return self.landing_page_template
+        """
+        Returns the landing page template.
+        """
+        if self.thank_you_page:
+            return self.thank_you_page.get_template(request, *args, **kwargs)
+        return getattr(self, 'landing_page_template', None) or "coderedcms/pages/form_page_landing.html"
 
     def process_data(self, form, request):
-        processed_data = {}
-        # Handle file uploads
-        for key, val in form.cleaned_data.items():
-            if (
-                type(val) is InMemoryUploadedFile
-                or type(val) is TemporaryUploadedFile
-            ):
-                # Save the file and get its URL
-
-                # Custom code to ensure that anonymous users get a session key.
-                if not request.session.session_key:
-                    request.session.create()
-
-                directory = request.session.session_key
-                storage = self.get_storage()
-                Path(storage.path(directory)).mkdir(parents=True, exist_ok=True)
-                path = storage.get_available_name(
-                    str(Path(directory) / val.name)
-                )
-                with storage.open(path, "wb+") as destination:
-                    for chunk in val.chunks():
-                        destination.write(chunk)
-
-                processed_data[key] = "{0}{1}".format(
-                    crx_settings.CRX_PROTECTED_MEDIA_URL, path
-                )
+        """
+        Process form data.
+        """
+        if form.is_valid():
+            if self.save_to_database:
+                return form.cleaned_data
             else:
-                processed_data[key] = val
-
-        return processed_data
+                # If not saving to database, still return cleaned data
+                return form.cleaned_data
+        return None
 
     def get_storage(self):
+        """
+        Returns storage for file uploads.
+        """
         return FileSystemStorage(
             location=crx_settings.CRX_PROTECTED_MEDIA_ROOT,
             base_url=crx_settings.CRX_PROTECTED_MEDIA_URL,
         )
 
-    def process_form_submission(
-        self, request, form, form_submission, processed_data
-    ):
-        # Save to database
-        if self.save_to_database:
+    def process_form_submission(self, request, form, form_submission, processed_data):
+        """
+        Process form submission.
+        """
+        if self.save_to_database and form_submission:
             form_submission.save()
 
-        # Send the mails
-        if self.to_address:
-            self.send_summary_mail(request, form, processed_data)
-
-        if self.confirmation_emails:
-            # Convert form data into a context.
-            context = Context(self.data_to_dict(processed_data, request))
-            # Render emails as if they are django templates.
-            for email in self.confirmation_emails.all():
-                # Build email message parameters.
-                message_args = {}
-                # From
-                if email.from_address:
-                    template_from_email = Template(email.from_address)
-                    message_args["from_email"] = template_from_email.render(
-                        context
-                    )
-                else:
-                    genemail = LayoutSettings.for_request(
-                        request
-                    ).from_email_address
-                    if genemail:
-                        message_args["from_email"] = genemail
-                # Reply-to
-                if email.reply_address:
-                    template_reply_to = Template(email.reply_address)
-                    message_args["reply_to"] = template_reply_to.render(
-                        context
-                    ).split(",")
-                # CC
-                if email.cc_address:
-                    template_cc = Template(email.cc_address)
-                    message_args["cc"] = template_cc.render(context).split(",")
-                # BCC
-                if email.bcc_address:
-                    template_bcc = Template(email.bcc_address)
-                    message_args["bcc"] = template_bcc.render(context).split(
-                        ","
-                    )
-                # Subject
-                if email.subject:
-                    template_subject = Template(email.subject)
-                    message_args["subject"] = template_subject.render(context)
-                else:
-                    message_args["subject"] = self.title
-                # Body
-                template_body = Template(email.body)
-                message_args["body"] = template_body.render(context)
-                # To
-                template_to = Template(email.to_address)
-                message_args["to"] = template_to.render(context).split(",")
-
-                # Send email
-                self.send_mail(request, message_args, "html")
-
-        for fn in hooks.get_hooks("form_page_submit"):
-            fn(instance=self, form_submission=form_submission)
+        # Send email notification
+        self.send_summary_mail(request, form, processed_data)
 
     def send_summary_mail(self, request, form, processed_data):
         """
         Sends a form submission summary email.
         """
-        addresses = [x.strip() for x in self.to_address.split(",")]
+        if not self.to_address:
+            return
+
+        # Build the email content
         content = []
-        data = self.data_to_dict(processed_data, request)
-
         for field in form:
-            # Get key from form, transform same as data_to_dict() does.
-            key = field.html_name.replace("-", "_")
-            label = field.label
-            value = data.get(key)
-            content.append("{0}: {1}".format(label, value))
+            value = form.cleaned_data.get(field.name, '')
+            content.append("{0}: {1}".format(field.label, value))
 
-        content_str = "\n-------------------- \n".join(content) + "\n"
+        message = "\n".join(content)
 
-        # Build email message parameters
-        message_args = {
-            "body": content_str,
-            "to": addresses,
-        }
-        if self.subject:
-            message_args["subject"] = self.subject
-        else:
-            message_args["subject"] = self.title
-        genemail = LayoutSettings.for_request(request).from_email_address
-        if genemail:
-            message_args["from_email"] = genemail
+        # Get the reply-to address if specified
+        reply_to = ''
         if self.reply_address:
-            # Render reply-to field using form submission as context.
-            context = Context(data)
-            template_reply_to = Template(self.reply_address)
-            message_args["reply_to"] = template_reply_to.render(context).split(
-                ","
-            )
+            try:
+                reply_to = form.cleaned_data.get(self.reply_address, '')
+            except (KeyError, AttributeError):
+                pass
 
-        # Send email
-        self.send_mail(request, message_args)
+        self.send_mail(
+            request,
+            {
+                'subject': self.subject,
+                'message': message,
+                'from_address': settings.DEFAULT_FROM_EMAIL,
+                'to_address': self.to_address,
+                'reply_to': reply_to,
+            }
+        )
 
-    def send_mail(
-        self, resuest, message_args: dict, content_subtype: Optional[str] = None
-    ):
+    def send_mail(self, request, message_args: dict, content_subtype: Optional[str] = None):
         """
         Utility to send email messages from form submissions.
 
         You can override this method to have the form send mail in a different
         way or using a different backend as needed.
         """
-        message = EmailMessage(**message_args)
+        email = EmailMessage(
+            message_args.get('subject', ''),
+            message_args.get('message', ''),
+            message_args.get('from_address', settings.DEFAULT_FROM_EMAIL),
+            message_args.get('to_address', '').split(','),
+            reply_to=[message_args.get('reply_to', '')] if message_args.get('reply_to') else [],
+        )
+
         if content_subtype:
-            message.content_subtype = content_subtype
-        message.send()
+            email.content_subtype = content_subtype
+
+        email.send()
 
     def render_landing_page(self, request, form_submission=None):
         """
@@ -1562,47 +1412,33 @@ class CoderedFormMixin(models.Model):
         landing page. E.g. you could return a redirect to a separate page.
         """
         if self.thank_you_page:
-            return redirect(self.thank_you_page.url)
+            return redirect(self.thank_you_page)
 
+        template = self.get_landing_page_template(request)
         context = self.get_context(request)
-        context["form_submission"] = form_submission
-        response = render(
-            request, self.get_landing_page_template(request), context
-        )
-        return response
+        context['form_submission'] = form_submission
+        return render(request, template, context)
 
     def data_to_dict(self, processed_data, request):
         """
         Converts processed form data into a dictionary suitable
         for rendering in a context.
         """
-        dictionary = {}
-
+        data_dict = {}
         for key, value in processed_data.items():
-            new_key = key.replace("-", "_")
-            if isinstance(value, list):
-                dictionary[new_key] = ", ".join(value)
+            if hasattr(value, 'url'):
+                data_dict[key] = value.url
             else:
-                dictionary[new_key] = (
-                    utils.attempt_protected_media_value_conversion(
-                        request, value
-                    )
-                )
-
-        return dictionary
-
-    preview_modes = [
-        ("form", _("Form")),
-        ("landing", _("Thank you page")),
-        ("wagtail-seo", _("SEO Preview")),
-    ]
+                data_dict[key] = value
+        return data_dict
+    preview_modes = [('form', _('Form')), ('landing', _('Thank you page')),
+        ('wagtail-seo', _('SEO Preview'))]
 
     def serve_preview(self, request, mode):
-        if mode == "landing":
-            request.is_preview = True
-            return self.render_landing_page(request)
-
-        return super().serve_preview(request, mode)
+        """
+        Serve preview mode.
+        """
+        return self.serve(request, preview=True, mode=mode)
 
     def serve_submissions_list_view(self, request, *args, **kwargs):
         """
@@ -1612,16 +1448,16 @@ class CoderedFormMixin(models.Model):
         Your class must be inherited from SubmissionsListView.
         """
         view = self.submissions_list_view_class.as_view()
-        return view(request, form_page=self, *args, **kwargs)
+        return view(request, *args, **kwargs)
 
     def get_form(self, request, *args, **kwargs):
+        """
+        Returns the form.
+        """
         form_class = self.get_form_class()
-        form_params = self.get_form_parameters()
-        form_params.update(kwargs)
-
-        if request.method == "POST":
-            return form_class(request.POST, request.FILES, *args, **form_params)
-        return form_class(*args, **form_params)
+        if request.method == 'POST':
+            return form_class(request.POST, request.FILES, page=self, request=request)
+        return form_class(page=self, request=request)
 
     def contains_spam(self, request) -> bool:
         """
@@ -1629,85 +1465,98 @@ class CoderedFormMixin(models.Model):
         """
         if not self.spam_protection:
             return False
-        ls = LayoutSettings.for_site(self.get_site())
-        if ls.spam_service == ls.SpamService.HONEYPOT:
-            if request.POST.get("cr-decoy-comments", None):
+
+        # Check for reCAPTCHA response
+        recaptcha_response = request.POST.get('g-recaptcha-response', None)
+        if recaptcha_response:
+            is_valid = verify_response(recaptcha_response)
+            if not is_valid:
                 return True
-        elif ls.spam_service == ls.SpamService.RECAPTCHA_V3:
-            rr = verify_response(
-                request.POST.get("g-recaptcha-response", ""),
-                ls.recaptcha_secret_key,
-                utils.get_ip(request),
-            )
-            # Score ranges from 0 (likely spam) to 1 (likely good).
-            if rr.success and rr.score >= 0:
-                return rr.score < ls.recaptcha_threshold
-            else:
-                return True
-        elif ls.spam_service == ls.SpamService.RECAPTCHA_V2:
-            rr = verify_response(
-                request.POST.get("g-recaptcha-response", ""),
-                ls.recaptcha_secret_key,
-                utils.get_ip(request),
-            )
-            return not rr.success
+
         return False
 
     def process_spam_request(self, form, request):
         """
         Called when spam is found in the request.
         """
-        messages.error(request, self.get_spam_message())
-        logger.info(
-            "Detected spam submission on page: {0}\n{1}".format(
-                self.title, vars(request)
-            )
+        # Log the spam attempt
+        logger.warning(
+            "Spam form submission attempted on page %s (ID: %s)",
+            self.title,
+            self.pk
         )
-
-        return self.process_form_get(form, request)
+        # Add a message for the user
+        messages.warning(request, self.get_spam_message())
 
     def get_spam_message(self):
-        return _(
-            "There was an error while processing your submission.  Please try again."
-        )
+        """
+        Returns the spam message.
+        """
+        return _("Your submission was flagged as spam and was not submitted.")
 
     def process_form_post(self, form, request):
-        if form.is_valid():
-            processed_data = self.process_data(form, request)
-            form_submission = self.get_submission_class()(
-                form_data=processed_data,
+        """
+        Process form POST request.
+        """
+        if self.contains_spam(request):
+            self.process_spam_request(form, request)
+            return self.render_landing_page(request)
+
+        # Process the data
+        processed_data = self.process_data(form, request)
+
+        # Create form submission if saving to database
+        form_submission = None
+        if self.save_to_database:
+            submission_class = self.get_submission_class()
+            form_submission = submission_class.objects.create(
                 page=self,
+                form_data=json.dumps(form.cleaned_data, cls=self.encoder),
+                submitted_by=request.user if request.user.is_authenticated else None,
             )
-            self.process_form_submission(
-                request=request,
-                form=form,
-                form_submission=form_submission,
-                processed_data=processed_data,
-            )
-            return self.render_landing_page(request, form_submission)
-        return self.process_form_get(form, request)
+
+        # Process the submission
+        self.process_form_submission(request, form, form_submission, processed_data)
+
+        # Render landing page
+        return self.render_landing_page(request, form_submission)
 
     def process_form_get(self, form, request):
-        context = self.get_context(request)
-        context["form"] = form
-        response = render(request, self.get_template(request), context)
-        return response
+        """
+        Process form GET request.
+        """
+        return self.serve(request)
 
     def serve(self, request, *args, **kwargs):
-        form = self.get_form(request, page=self, user=request.user)
-        if request.method == "POST":
-            if self.contains_spam(request):
-                return self.process_spam_request(form, request)
-            return self.process_form_post(form, request)
-        return self.process_form_get(form, request)
+        """
+        Serve the form page.
+        """
+        preview = kwargs.pop('preview', False)
+        mode = kwargs.pop('mode', None)
+
+        if preview:
+            return self.serve_preview(request, mode)
+
+        if request.method == 'POST':
+            form = self.get_form(request)
+            if form.is_valid():
+                return self.process_form_post(form, request)
+            else:
+                return self.process_form_get(form, request)
+
+        form = self.get_form(request)
+        context = self.get_context(request)
+        context['form'] = form
+        return render(request, self.get_template(request), context)
 
     def get_preview_context(self, request, *args, **kwargs):
         """
         In preview mode, simlpy show a blank form but do not handle submissions.
         """
-        ctx = super().get_preview_context(request, *args, **kwargs)
-        ctx["form"] = self.get_form(request, page=self, user=request.user)
-        return ctx
+        context = super().get_context(request, *args, **kwargs)
+        form = self.get_form(request)
+        context['form'] = form
+        return context
 
 
 class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
