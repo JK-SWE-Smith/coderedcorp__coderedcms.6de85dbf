@@ -127,19 +127,16 @@ def serve_protected_file(request, path):
 
 
 def favicon(request):
-    icon = LayoutSettings.for_request(request).favicon
-    if icon:
-        # Try to convert to webp, otherwise pass original file format
-        # This will happen mainly if the file is an SVG
-        try:
-            return HttpResponsePermanentRedirect(
-                icon.get_rendition("fill-256x256|format-webp").url
-            )
-        except AttributeError:
-            return HttpResponsePermanentRedirect(
-                icon.get_rendition("fill-256x256").url
-            )
-    raise Http404()
+    """
+    Serves the favicon for the site.
+    """
+    from django.contrib.staticfiles import finders
+
+    favicon_path = finders.find("favicon.ico")
+    if favicon_path:
+        with open(favicon_path, "rb") as f:
+            return HttpResponse(f.read(), content_type="image/x-icon")
+    raise Http404("Favicon not found")
 
 
 def robots(request):
