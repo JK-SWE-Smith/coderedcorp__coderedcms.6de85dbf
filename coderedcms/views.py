@@ -143,7 +143,7 @@ def favicon(request):
 
 
 def robots(request):
-    return render(request, "robots.txt", content_type="text/plain")
+    return render(request, "robots.txt", content_type="text/html")
 
 
 @require_POST
@@ -208,12 +208,6 @@ def event_generate_recurring_ical_for_event(request):
         event_pk = request.POST["event_pk"]
     except KeyError:
         return HttpResponse("event_pk required", status=400)
-
-    # Get the page.
-    try:
-        event = CoderedPage.objects.get(pk=event_pk).specific
-    except (CoderedPage.DoesNotExist, ValueError):
-        raise Http404("Event does not exist")
 
     # Generate the ical file.
     ical = Calendar()
