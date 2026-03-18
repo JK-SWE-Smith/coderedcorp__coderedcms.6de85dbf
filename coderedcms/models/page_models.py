@@ -1827,57 +1827,59 @@ class CoderedStreamFormMixin(StreamFormMixin):
         return CoderedSessionFormSubmission
 
 
-class CoderedStreamFormPage(
-    CoderedFormMixin, CoderedStreamFormMixin, CoderedWebPage
-):
+class CoderedStreamFormPage(CoderedFormMixin, CoderedStreamFormMixin,
+    CoderedWebPage):
+
+
     class Meta:
-        verbose_name = _("CodeRed Advanced Form Page")
+        verbose_name = _('CodeRed Advanced Form Page')
         abstract = True
-
-    template = "coderedcms/pages/stream_form_page.html"
-    landing_page_template = "coderedcms/pages/form_page_landing.html"
-
-    form_fields = StreamField(
-        STREAMFORM_BLOCKS,
-        use_json_field=True,
-    )
-
+    template = 'coderedcms/pages/stream_form_page.html'
+    landing_page_template = 'coderedcms/pages/form_page_landing.html'
+    form_fields = StreamField(STREAMFORM_BLOCKS, use_json_field=True)
     encoder = StreamFormJSONEncoder
-
-    body_content_panels = (
-        [FieldPanel("form_fields")]
-        + CoderedFormMixin.body_content_panels
-        + [InlinePanel("confirmation_emails", label=_("Confirmation Emails"))]
-    )
+    body_content_panels = [FieldPanel('form_fields')
+        ] + CoderedFormMixin.body_content_panels + [InlinePanel(
+        'confirmation_emails', label=_('Confirmation Emails'))]
 
     def process_form_post(self, form, request):
+        """Process form submission via POST request."""
         if form.is_valid():
-            is_complete = self.steps.update_data()
-            if is_complete:
-                # NOTE: normally this happens in
-                # ``wagtail_flexible_forms.StreamFormMixin.serve()``
-                # but we are overriding it in ``CoderedFormMixin``.
-                # This is a potentially confusing architecture.
-                form_submission = self.create_final_submission(
-                    request, delete_session=True
-                )
-                self.process_form_submission(
-                    request=request,
-                    form=form,
-                    form_submission=form_submission,
-                    processed_data=form_submission.get_data(),
-                )
-                return self.render_landing_page(request, form_submission)
-            return HttpResponseRedirect(self.url)
+            processed_data = self.process_data(form, request)
+            form_submission = self.get_submission_class()(
+                form_data=processed_data,
+                page=self,
+            )
+            self.process_form_submission(
+                request=request,
+                form=form,
+                form_submission=form_submission,
+                processed_data=processed_data,
+            )
+            return self.render_landing_page(request, form_submission)
         return self.process_form_get(form, request)
 
     def process_form_get(self, form, request):
-        return CoderedWebPage.serve(self, request)
+        """Process form display via GET request."""
+        context = self.get_context(request)
+        context["form"] = form
+        response = render(request, self.get_template(request), context)
+        return response
 
     def get_form(self, request, *args, **kwargs):
-        return self.get_context(request)["form"]
+        """Get the form class and instantiate it."""
+        form_class = self.get_form_class()
+        form_params = self.get_form_parameters()
+        form_params.update(kwargs)
+
+        if request.method == "POST":
+            return form_class(request.POST, request.FILES, *args, **form_params)
+        return form_class(*args, **form_params)
 
     def get_storage(self):
+        """Get the storage for file uploads."""
+        from django.core.files.storage import FileSystemStorage
+        from coderedcms.settings import crx_settings
         return FileSystemStorage(
             location=crx_settings.CRX_PROTECTED_MEDIA_ROOT,
             base_url=crx_settings.CRX_PROTECTED_MEDIA_URL,
