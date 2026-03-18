@@ -42,9 +42,12 @@ def fix_ical_datetime_format(dt_str):
     The Timezone offset -04:00 has a character not recognized by the timezone offset
     code (%z).  The being the colon in -04:00.  We need it to instead be -0400
     """
-    if dt_str and ":" == dt_str[-3:-2]:
-        dt_str = dt_str[:-3] + dt_str[-2:]
-        return dt_str
+    if dt_str and isinstance(dt_str, str):
+        # Find the last colon in the string and remove it
+        # In the format YYYY-MM-DDTHH:MM:SS+HH:MM, the last colon is in the timezone offset
+        last_colon_index = dt_str.rfind(':')
+        if last_colon_index != -1:
+            return dt_str[:last_colon_index] + dt_str[last_colon_index + 1:]
     return dt_str
 
 
