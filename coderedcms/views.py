@@ -270,19 +270,6 @@ def event_get_calendar_events(request):
     end = None
     start_str = request.GET.get("start", None)
     end_str = request.GET.get("end", None)
-    try:
-        if start_str:
-            start = timezone.make_aware(
-                datetime.strptime(start_str[:10], "%Y-%m-%d"),
-            )
-        if end_str:
-            end = timezone.make_aware(
-                datetime.strptime(end_str[:10], "%Y-%m-%d"),
-            )
-    except ValueError:
-        return HttpResponse(
-            "start and end must be valid datetimes.", status=400
-        )
 
     # Get the page.
     try:
