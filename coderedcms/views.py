@@ -154,30 +154,6 @@ def event_generate_single_ical_for_event(request):
     except KeyError:
         return HttpResponse("event_pk required", status=400)
 
-    try:
-        dt_start_str = utils.fix_ical_datetime_format(
-            request.POST["datetime_start"]
-        )
-        dt_end_str = utils.fix_ical_datetime_format(
-            request.POST["datetime_end"]
-        )
-        dt_start = None
-        dt_end = None
-        if dt_start_str:
-            dt_start = datetime.strptime(dt_start_str, "%Y-%m-%dT%H:%M:%S%z")
-        if dt_end_str:
-            dt_end = datetime.strptime(dt_end_str, "%Y-%m-%dT%H:%M:%S%z")
-    except KeyError:
-        return HttpResponse(
-            "datetime_start and datetime_end required.",
-            status=400,
-        )
-    except ValueError:
-        return HttpResponse(
-            "datetime_start and datetime_end must be valid datetimes.",
-            status=400,
-        )
-
     # Get the page.
     try:
         event = CoderedPage.objects.get(pk=event_pk).specific
