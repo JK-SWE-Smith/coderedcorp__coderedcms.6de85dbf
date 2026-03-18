@@ -158,35 +158,18 @@ def unknown_command(command):
 
 
 def main():
-    try:
+    """Main entry point for the management command."""
+    if len(sys.argv) > 1:
         command_name = sys.argv[1]
-    except IndexError:
+    else:
         help_index()
-        return
+        sys.exit(1)
 
-    if command_name == "help":
-        try:
-            help_command_name = sys.argv[2]
-        except IndexError:
-            help_index()
-            return
-
-        try:
-            command = COMMANDS[help_command_name]
-        except KeyError:
-            unknown_command(help_command_name)
-            return
-
-        command.print_help(prog_name(), help_command_name)
-        return
-
-    try:
+    if command_name in COMMANDS:
         command = COMMANDS[command_name]
-    except KeyError:
+        command.run_from_command_line(sys.argv[1:])
+    else:
         unknown_command(command_name)
-        return
-
-    command.run_from_argv(sys.argv)
 
 
 if __name__ == "__main__":
