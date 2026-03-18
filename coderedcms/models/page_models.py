@@ -1716,9 +1716,15 @@ class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
     with changes in functionality and extending CoderedWebPage vs wagtailcore.Page.
     """
 
-    class Meta:
-        verbose_name = _("CodeRed Form Page")
-        abstract = True
+    class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
+        """
+        This is basically a clone of wagtail.contrib.forms.models.AbstractForm
+        with changes in functionality and extending CoderedWebPage vs wagtailcore.Page.
+        """
+
+        class Meta:
+            verbose_name = _('CodeRed Form Page')
+            abstract = True
 
     template = "coderedcms/pages/form_page.html"
     miniview_template = "coderedcms/pages/form_page.mini.html"
