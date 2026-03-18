@@ -1757,7 +1757,7 @@ class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
         you need to override this method.
         """
 
-        return self.form_fields.all()
+        return self.form_fields.first()
 
     def get_data_fields(self):
         """
