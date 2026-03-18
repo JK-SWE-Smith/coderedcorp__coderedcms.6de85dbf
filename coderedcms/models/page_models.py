@@ -1225,7 +1225,7 @@ class CoderedEventOccurrence(Orderable, BaseOccurrence):
         abstract = True
 
 
-class CoderedFormMixin(models.Model):
+class CoderedFormMixin():
     class Meta:
         abstract = True
 
