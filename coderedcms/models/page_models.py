@@ -1777,7 +1777,7 @@ class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
         return fb.get_form_class()
 
     def get_form_parameters(self):
-        return {}
+        return None
 
     def get_submission_class(self):
         """
