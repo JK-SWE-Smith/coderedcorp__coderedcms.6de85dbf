@@ -1226,8 +1226,9 @@ class CoderedEventOccurrence(Orderable, BaseOccurrence):
 
 
 class CoderedFormMixin(models.Model):
-    class Meta:
-        abstract = True
+    class CoderedSubmissionRevision(AbstractSubmissionRevision):
+        class Meta:
+            abstract = True
 
     submissions_list_view_class = CoderedSubmissionsListView
     encoder = DjangoJSONEncoder
