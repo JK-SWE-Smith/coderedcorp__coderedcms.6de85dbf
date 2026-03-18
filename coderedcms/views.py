@@ -247,9 +247,6 @@ def event_generate_ical_for_calendar(request):
     ical = Calendar()
     ical.add("prodid", "-//Wagtail CRX//")
     ical.add("version", "2.0")
-    for event_page in page.get_index_children():
-        for e in event_page.specific.create_recurring_ical():
-            ical.add_component(e)
     response = HttpResponse(ical.to_ical(), content_type="text/calendar")
     response["Filename"] = "calendar.ics"
     response["Content-Disposition"] = "attachment; filename=calendar.ics"
