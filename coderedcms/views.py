@@ -147,36 +147,13 @@ def robots(request):
 
 
 @require_POST
+@require_POST
 def event_generate_single_ical_for_event(request):
     # Parse input.
     try:
         event_pk = request.POST["event_pk"]
     except KeyError:
         return HttpResponse("event_pk required", status=400)
-
-    try:
-        dt_start_str = utils.fix_ical_datetime_format(
-            request.POST["datetime_start"]
-        )
-        dt_end_str = utils.fix_ical_datetime_format(
-            request.POST["datetime_end"]
-        )
-        dt_start = None
-        dt_end = None
-        if dt_start_str:
-            dt_start = datetime.strptime(dt_start_str, "%Y-%m-%dT%H:%M:%S%z")
-        if dt_end_str:
-            dt_end = datetime.strptime(dt_end_str, "%Y-%m-%dT%H:%M:%S%z")
-    except KeyError:
-        return HttpResponse(
-            "datetime_start and datetime_end required.",
-            status=400,
-        )
-    except ValueError:
-        return HttpResponse(
-            "datetime_start and datetime_end must be valid datetimes.",
-            status=400,
-        )
 
     # Get the page.
     try:
@@ -186,13 +163,10 @@ def event_generate_single_ical_for_event(request):
 
     # Generate the ical file.
     ical = Calendar()
-    # Our product name that is generating this file.
     ical.add("prodid", "-//Wagtail CRX//")
-    # Version of the ical standard.
     ical.add("version", "2.0")
-    ical.add_component(
-        event.create_single_ical(dt_start=dt_start, dt_end=dt_end)
-    )
+    for e in event.create_ical():
+        ical.add_component(e)
     response = HttpResponse(ical.to_ical(), content_type="text/calendar")
     response["Filename"] = "{0}.ics".format(event.slug)
     response["Content-Disposition"] = "attachment; filename={0}.ics".format(
