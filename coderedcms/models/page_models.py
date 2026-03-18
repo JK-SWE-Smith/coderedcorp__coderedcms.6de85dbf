@@ -1576,10 +1576,8 @@ class CoderedFormMixin(models.Model):
         Converts processed form data into a dictionary suitable
         for rendering in a context.
         """
-        dictionary = {}
 
         for key, value in processed_data.items():
-            new_key = key.replace("-", "_")
             if isinstance(value, list):
                 dictionary[new_key] = ", ".join(value)
             else:
