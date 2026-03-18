@@ -181,7 +181,7 @@ def main():
         return
 
     try:
-        command = COMMANDS[command_name]
+        pass
     except KeyError:
         unknown_command(command_name)
         return
