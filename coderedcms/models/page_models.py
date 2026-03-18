@@ -1222,7 +1222,7 @@ class CoderedEventIndexPage(CoderedWebPage):
 class CoderedEventOccurrence(Orderable, BaseOccurrence):
     class Meta(Orderable.Meta):
         verbose_name = _("CodeRed Event Occurrence")
-        abstract = True
+        abstract = False
 
 
 class CoderedFormMixin(models.Model):
