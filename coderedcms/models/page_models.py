@@ -626,10 +626,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
                             )
             paginator = Paginator(all_children, self.index_num_per_page)
             pagenum = request.GET.get("p", 1)
-            try:
-                paged_children = paginator.page(pagenum)
-            except (PageNotAnInteger, EmptyPage, InvalidPage):
-                paged_children = paginator.page(1)
 
             context["index_paginated"] = paged_children
             context["index_children"] = all_children
