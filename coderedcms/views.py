@@ -48,7 +48,6 @@ def search(request):
 
     if search_form.is_valid():
         search_query = search_form.cleaned_data["s"]
-        search_model = search_form.cleaned_data["t"]
 
         # get all page models
         pagemodels = sorted(get_page_models(), key=get_name_of_class)
@@ -72,8 +71,7 @@ def search(request):
                 else:
                     results = results.type(model)
             except ContentType.DoesNotExist:
-                # Maintain existing behavior of only returning objects if the page type is real
-                results = None
+                pass
 
         # get and paginate results
         if results:
@@ -81,7 +79,6 @@ def search(request):
             paginator = Paginator(
                 results, LayoutSettings.for_request(request).search_num_results
             )
-            page = request.GET.get("p", 1)
             try:
                 results_paginated = paginator.page(page)
             except PageNotAnInteger:
@@ -221,7 +218,6 @@ def event_generate_recurring_ical_for_event(request):
     ical.add("version", "2.0")
     for e in event.create_recurring_ical():
         ical.add_component(e)
-    response = HttpResponse(ical.to_ical(), content_type="text/calendar")
     response["Filename"] = "{0}.ics".format(event.slug)
     response["Content-Disposition"] = "attachment; filename={0}.ics".format(
         event.slug
