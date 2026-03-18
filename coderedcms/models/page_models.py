@@ -1801,7 +1801,7 @@ class CoderedSessionFormSubmission(AbstractSessionFormSubmission):
 
     @staticmethod
     def get_revision_class():
-        return CoderedSubmissionRevision
+        return "CoderedSubmissionRevision"
 
     def render_link(self, value):
         return "{0}{1}".format(crx_settings.CRX_PROTECTED_MEDIA_URL, value)
