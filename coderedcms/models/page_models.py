@@ -838,7 +838,6 @@ class CoderedArticleIndexPage(CoderedWebPage):
 
     class Meta:
         verbose_name = _("CodeRed Article Index Page")
-        abstract = True
 
     template = "coderedcms/pages/article_index_page.html"
 
