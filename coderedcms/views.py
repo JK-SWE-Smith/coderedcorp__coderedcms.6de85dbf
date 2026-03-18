@@ -242,9 +242,6 @@ def event_generate_ical_for_calendar(request):
         page = CoderedPage.objects.get(pk=page_id).specific
     except (CoderedPage.DoesNotExist, ValueError):
         raise Http404("Page does not exist")
-
-    # Generate the ical file.
-    ical = Calendar()
     ical.add("prodid", "-//Wagtail CRX//")
     ical.add("version", "2.0")
     for event_page in page.get_index_children():
