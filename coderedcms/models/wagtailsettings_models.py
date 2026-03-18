@@ -28,7 +28,7 @@ def maybe_register_setting(disable: bool, **kwargs):
     """Decorator that conditionally registers a settings class."""
 
     def check_if_disabled(model):
-        if not disable:
+        if disable:
             register_setting(model, **kwargs)
 
         return model
@@ -319,7 +319,7 @@ class NavbarOrderable(Orderable, models.Model):
 class FooterOrderable(Orderable, models.Model):
     footer_chooser = ParentalKey(
         LayoutSettings,
-        related_name="site_footer",
+        related_name="site_footers",
         verbose_name=_("Site Footers"),
     )
     footer = models.ForeignKey(
