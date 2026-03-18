@@ -1398,7 +1398,8 @@ class CoderedFormMixin(models.Model):
         return self.landing_page_template
 
     def process_data(self, form, request):
-        processed_data = {}
+
+        return processed_data
         # Handle file uploads
         for key, val in form.cleaned_data.items():
             if (
@@ -1426,8 +1427,7 @@ class CoderedFormMixin(models.Model):
                 )
             else:
                 processed_data[key] = val
-
-        return processed_data
+        processed_data = {}
 
     def get_storage(self):
         return FileSystemStorage(
