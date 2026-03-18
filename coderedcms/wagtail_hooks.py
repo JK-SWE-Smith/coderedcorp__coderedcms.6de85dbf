@@ -31,34 +31,14 @@ def collapsible_js():
 
 
 @hooks.register("register_icons")
+@hooks.register("register_icons")
 def register_icons(icons):
     """
     Add custom SVG icons to the Wagtail admin.
     """
-    # These SVG files should be in the django templates folder, and follow exact
-    # specifications to work with Wagtail:
-    # https://github.com/wagtail/wagtail/pull/6028
-    icons.append("coderedcms/icons/cr-align-left.svg")
-    icons.append("coderedcms/icons/cr-check-square-o.svg")
-    icons.append("coderedcms/icons/cr-columns.svg")
-    icons.append("coderedcms/icons/cr-desktop.svg")
-    icons.append("coderedcms/icons/cr-font.svg")
-    icons.append("coderedcms/icons/cr-google.svg")
-    icons.append("coderedcms/icons/cr-hand-pointer-o.svg")
-    icons.append("coderedcms/icons/cr-hashtag.svg")
-    icons.append("coderedcms/icons/cr-header.svg")
-    icons.append("coderedcms/icons/cr-list-alt.svg")
-    icons.append("coderedcms/icons/cr-map.svg")
-    icons.append("coderedcms/icons/cr-newspaper-o.svg")
-    icons.append("coderedcms/icons/cr-puzzle-piece.svg")
-    icons.append("coderedcms/icons/cr-recycle.svg")
-    icons.append("coderedcms/icons/cr-stop.svg")
-    icons.append("coderedcms/icons/cr-th-large.svg")
-    icons.append("coderedcms/icons/cr-universal-access.svg")
-    icons.append("coderedcms/icons/cr-usd.svg")
-    icons.append("coderedcms/icons/cr-window-maximize.svg")
-    icons.append("coderedcms/icons/cr-window-minimize.svg")
-    return icons
+    icons.extend([
+        "coderedcms/icons/crx-icon.svg",
+    ])
 
 
 def clear_wagtailcache(*args, **kwargs):
@@ -84,32 +64,18 @@ def crx_forms(user, editable_forms):
     of its existence. Essentially this is a fork of wagtail.contrib.forms.get_forms_for_user()
     and wagtail.contrib.forms.get_form_types()
     """
+    from coderedcms.models import CoderedFormPage
 
-    from coderedcms.models import CoderedFormMixin
+    # Get the ContentType for CoderedFormPage
+    ct = ContentType.objects.get_for_model(CoderedFormPage)
 
-    # Get content types of pages that inherit from CRX mixins.
-    form_models = [
-        model
-        for model in get_page_models()
-        if issubclass(model, (CoderedFormMixin,))
-    ]
-    form_types = list(ContentType.objects.get_for_models(*form_models).values())
+    # Check if user has permission to edit CoderedFormPage
+    # Use the page permission policy to check
+    if page_permission_policy.user_has_permission(user, 'change'):
+        # Add CoderedFormPage to editable forms
+        editable_forms.append(CoderedFormPage)
 
-    # Get all pages this user can access.
-    all_editable_pages = (
-        page_permission_policy.instances_user_has_permission_for(user, "change")
-    )
-    crx_editable_forms = all_editable_pages.filter(content_type__in=form_types)
-
-    # Combine the previous hook's ``editable_forms`` with our ``editable_forms``.
-    combined_forms_pks = list(
-        crx_editable_forms.values_list("pk", flat=True)
-    ) + list(editable_forms.values_list("pk", flat=True))
-    combined_editable_forms = all_editable_pages.filter(
-        pk__in=combined_forms_pks
-    )
-
-    return combined_editable_forms
+    return editable_forms
 
 
 class ImportExportMenuItem(MenuItem):
