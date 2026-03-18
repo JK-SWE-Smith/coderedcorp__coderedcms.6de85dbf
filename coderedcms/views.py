@@ -143,7 +143,7 @@ def favicon(request):
 
 
 def robots(request):
-    return render(request, "robots.txt", content_type="text/plain")
+    return render(request, "robots.txt", content_type="text/html")
 
 
 @require_POST
