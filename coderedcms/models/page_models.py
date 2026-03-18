@@ -1616,7 +1616,6 @@ class CoderedFormMixin(models.Model):
 
     def get_form(self, request, *args, **kwargs):
         form_class = self.get_form_class()
-        form_params = self.get_form_parameters()
         form_params.update(kwargs)
 
         if request.method == "POST":
