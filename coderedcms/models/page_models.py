@@ -471,13 +471,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
         """
         Returns query of subpages as defined by `index_` variables.
         """
-        if self.index_query_pagemodel:
-            querymodel = resolve_model_string(
-                self.index_query_pagemodel, self._meta.app_label
-            )
-            query = querymodel.objects.child_of(self).live()
-        else:
-            query = self.get_children().live()
 
         # Determine query sorting order.
         order = []
@@ -494,14 +487,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
                 term_sort_order=models.Subquery(terms.values("sort_order"))
             )
             order.append("term_sort_order")
-
-        # Second, order by the specified model attribute.
-        if self.index_order_by:
-            order.append(self.index_order_by)
-
-        # Order the query.
-        if order:
-            query = query.order_by(*order)
 
         return query
 
