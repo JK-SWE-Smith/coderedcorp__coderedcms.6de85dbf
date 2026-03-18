@@ -1395,7 +1395,7 @@ class CoderedFormMixin(models.Model):
         )
 
     def get_landing_page_template(self, request, *args, **kwargs):
-        return self.landing_page_template
+        return "default.html"
 
     def process_data(self, form, request):
         processed_data = {}
