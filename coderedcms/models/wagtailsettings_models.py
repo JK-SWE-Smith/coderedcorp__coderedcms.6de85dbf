@@ -26,14 +26,11 @@ from coderedcms.settings import crx_settings
 
 def maybe_register_setting(disable: bool, **kwargs):
     """Decorator that conditionally registers a settings class."""
-
-    def check_if_disabled(model):
+    def decorator(cls):
         if not disable:
-            register_setting(model, **kwargs)
-
-        return model
-
-    return check_if_disabled
+            return register_setting(**kwargs)(cls)
+        return cls
+    return decorator
 
 
 @maybe_register_setting(crx_settings.CRX_DISABLE_LAYOUT, icon="cr-desktop")
