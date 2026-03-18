@@ -1800,8 +1800,15 @@ class CoderedSessionFormSubmission(AbstractSessionFormSubmission):
     """
 
     @staticmethod
-    def get_revision_class():
-        return CoderedSubmissionRevision
+    class CoderedSessionFormSubmission(AbstractSessionFormSubmission):
+        """
+        Customize how certain fields are rendered.
+        """
+
+        @staticmethod
+        def get_revision_class():
+            """TODO: Implement this function"""
+            pass
 
     def render_link(self, value):
         return "{0}{1}".format(crx_settings.CRX_PROTECTED_MEDIA_URL, value)
