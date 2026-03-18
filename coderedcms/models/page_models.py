@@ -920,50 +920,49 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
             return aoc[-1]  # last one in the list
 
     @property
+    @property
     def seo_struct_event_dict(self) -> dict:
-        next_occ = self.most_recent_occurrence
-        if not next_occ:
-            return {}
-        # The method returns a tuple of the start, end, and object. We only care about
-        # the object, so take it out of the tuple.
-        next_occ = next_occ[2]
-        sd_dict = {
-            "@context": "https://schema.org/",
+        """
+        Returns a dictionary of Schema.org Event structured data.
+        """
+        # Get the next or most recent occurrence
+        occurrence = self.most_recent_occurrence
+    
+        # Build the structured data dict
+        struct_event = {
+            "@context": "https://schema.org",
             "@type": "Event",
             "name": self.title,
-            "description": self.seo_description,
-            "startDate": next_occ.start,
-            "endDate": next_occ.end,
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": self.get_full_url(),
-            },
         }
-
-        if self.seo_image:
-            sd_dict.update(
-                {
-                    "image": get_struct_data_images(
-                        self.get_site(), self.seo_image
-                    )
-                }
-            )
-
+    
+        # Add start date if we have an occurrence
+        if occurrence:
+            struct_event["startDate"] = occurrence[0].isoformat()
+            if occurrence[1]:
+                struct_event["endDate"] = occurrence[1].isoformat()
+    
+        # Add location if address exists
         if self.address:
-            sd_dict.update(
-                {
-                    "location": {
-                        "@type": "Place",
-                        "name": self.title,
-                        "address": {
-                            "@type": "PostalAddress",
-                            "streetAddress": self.address,
-                        },
-                    },
-                }
-            )
-
-        return sd_dict
+            struct_event["location"] = {
+                "@type": "Place",
+                "address": self.address,
+            }
+    
+        # Add image if cover image exists
+        if self.seo_image:
+            images = get_struct_data_images(self.seo_image)
+            if images:
+                struct_event["image"] = images
+    
+        # Add description
+        if self.seo_description:
+            struct_event["description"] = self.seo_description
+    
+        # Add URL
+        if self.full_url:
+            struct_event["url"] = self.full_url
+    
+        return struct_event
 
     @property
     def seo_struct_event_json(self) -> str:
