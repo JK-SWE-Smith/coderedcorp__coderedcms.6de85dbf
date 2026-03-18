@@ -15,15 +15,26 @@ class CreateProject(TemplateCommand):
     missing_args_message = "You must provide a project name."
 
     def add_arguments(self, parser):
+        """TODO: Implement this function"""
+        parser.add_argument(
+            "name",
+            help="Name of the project",
+        )
+        parser.add_argument(
+            "--directory",
+            dest="directory",
+            help="Directory to create the project in",
+        )
         parser.add_argument(
             "--sitename",
-            help='Human readable name of your website or brand, e.g. "Mega Corp Inc."',
+            dest="sitename",
+            help="Name of the site",
         )
         parser.add_argument(
             "--domain",
-            help='Domain that will be used for your website in production, e.g. "www.example.com"',
+            dest="domain",
+            help="Domain of the site",
         )
-        super().add_arguments(parser)
 
     def handle(self, **options):
         # pop standard args
