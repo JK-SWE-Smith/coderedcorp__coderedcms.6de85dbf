@@ -163,8 +163,6 @@ def event_generate_single_ical_for_event(request):
         )
         dt_start = None
         dt_end = None
-        if dt_start_str:
-            dt_start = datetime.strptime(dt_start_str, "%Y-%m-%dT%H:%M:%S%z")
         if dt_end_str:
             dt_end = datetime.strptime(dt_end_str, "%Y-%m-%dT%H:%M:%S%z")
     except KeyError:
