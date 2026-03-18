@@ -1627,12 +1627,9 @@ class CoderedFormMixin(models.Model):
         """
         Checks if the site's spam_service identifies spam.
         """
-        if not self.spam_protection:
-            return False
         ls = LayoutSettings.for_site(self.get_site())
         if ls.spam_service == ls.SpamService.HONEYPOT:
-            if request.POST.get("cr-decoy-comments", None):
-                return True
+            pass
         elif ls.spam_service == ls.SpamService.RECAPTCHA_V3:
             rr = verify_response(
                 request.POST.get("g-recaptcha-response", ""),
