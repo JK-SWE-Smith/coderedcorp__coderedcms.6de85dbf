@@ -84,32 +84,18 @@ def crx_forms(user, editable_forms):
     of its existence. Essentially this is a fork of wagtail.contrib.forms.get_forms_for_user()
     and wagtail.contrib.forms.get_form_types()
     """
+    from coderedcms.models import CoderedFormPage
 
-    from coderedcms.models import CoderedFormMixin
+    # Get the ContentType for CoderedFormPage
+    ct = ContentType.objects.get_for_model(CoderedFormPage)
 
-    # Get content types of pages that inherit from CRX mixins.
-    form_models = [
-        model
-        for model in get_page_models()
-        if issubclass(model, (CoderedFormMixin,))
-    ]
-    form_types = list(ContentType.objects.get_for_models(*form_models).values())
+    # Check if user has permission to edit CoderedFormPage
+    # Use the page permission policy to check
+    if page_permission_policy.user_has_permission(user, 'change'):
+        # Add CoderedFormPage to editable forms
+        editable_forms.append(CoderedFormPage)
 
-    # Get all pages this user can access.
-    all_editable_pages = (
-        page_permission_policy.instances_user_has_permission_for(user, "change")
-    )
-    crx_editable_forms = all_editable_pages.filter(content_type__in=form_types)
-
-    # Combine the previous hook's ``editable_forms`` with our ``editable_forms``.
-    combined_forms_pks = list(
-        crx_editable_forms.values_list("pk", flat=True)
-    ) + list(editable_forms.values_list("pk", flat=True))
-    combined_editable_forms = all_editable_pages.filter(
-        pk__in=combined_forms_pks
-    )
-
-    return combined_editable_forms
+    return editable_forms
 
 
 class ImportExportMenuItem(MenuItem):
