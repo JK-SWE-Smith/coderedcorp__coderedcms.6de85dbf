@@ -1773,8 +1773,12 @@ class CoderedFormPage(CoderedFormMixin, CoderedWebPage):
         return data_fields
 
     def get_form_class(self):
-        fb = self.form_builder(self.get_form_fields())
-        return fb.get_form_class()
+            """
+            Returns the form class used for this form page.
+            """
+            form_builder = self.form_builder
+            data_fields = self.get_data_fields()
+            return form_builder(data_fields, self).get_form_class()
 
     def get_form_parameters(self):
         return {}
