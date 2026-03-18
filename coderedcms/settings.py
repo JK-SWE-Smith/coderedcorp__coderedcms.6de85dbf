@@ -154,14 +154,12 @@ class _DefaultSettings:
                 "Card masonry - fluid brick pattern",
             ),
         ],
-        # templates that are available for all block types
         "*": [
             ("", "Default"),
         ],
     }
 
     CRX_FRONTEND_TEMPLATES_PAGES = {
-        # templates that are available for all page types
         "*": [
             (
                 "",
@@ -196,12 +194,10 @@ class _DefaultSettings:
     CRX_DISABLE_FOOTER = False
 
     def __getattribute__(self, attr: str):
-        # First load from Django settings.
-        # If it does not exist, load from _DefaultSettings.
         try:
-            return getattr(settings, attr)
-        except AttributeError:
             return super().__getattribute__(attr)
+        except AttributeError:
+            return getattr(settings, attr)
 
 
 crx_settings = _DefaultSettings()
