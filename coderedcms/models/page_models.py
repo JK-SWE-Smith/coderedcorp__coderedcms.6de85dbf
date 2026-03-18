@@ -2108,7 +2108,6 @@ class CoderedLocationIndexPage(CoderedWebPage):
         }
 
     def serve(self, request, *args, **kwargs):
-        data_format = request.GET.get("data-format", None)
         if data_format == "geojson":
             return self.serve_geojson(request, *args, **kwargs)
         return super().serve(request, *args, **kwargs)
