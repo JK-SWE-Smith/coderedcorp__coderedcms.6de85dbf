@@ -967,7 +967,7 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
 
     @property
     def seo_struct_event_json(self) -> str:
-        return json.dumps(self.seo_struct_event_dict, cls=StructDataEncoder)
+        return json.dumps(self.seo_struct_event_dict)
 
     def query_occurrences(self, num_of_instances_to_return=None, **kwargs):
         """
