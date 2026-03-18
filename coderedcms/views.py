@@ -231,11 +231,6 @@ def event_generate_recurring_ical_for_event(request):
 
 @require_POST
 def event_generate_ical_for_calendar(request):
-    # Parse input.
-    try:
-        page_id = request.POST["page_id"]
-    except KeyError:
-        return HttpResponse("page_id required", status=400)
 
     # Get the page.
     try:
