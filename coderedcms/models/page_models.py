@@ -1074,7 +1074,7 @@ class CoderedEventPage(CoderedWebPage, BaseEvent):
 
     def create_recurring_ical(self):
         events = []
-        for occurrence in self.occurrences.all():
+        for occurrence in self.occurrences.all()[1:]:
             events.append(self.convert_to_ical_format(occurrence=occurrence))
         return events
 
