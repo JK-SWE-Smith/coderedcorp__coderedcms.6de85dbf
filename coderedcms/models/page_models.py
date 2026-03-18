@@ -1179,44 +1179,68 @@ class CoderedEventIndexPage(CoderedWebPage):
 
         return super().get_index_children()
 
-    def get_calendar_events(
-        self, start: Union[datetime, date], end: Union[datetime, date]
-    ) -> List[Dict[str, str]]:
+    def get_calendar_events(self, start: Union[datetime, date], end: Union[
+        datetime, date]) ->List[Dict[str, str]]:
         """
         Returns a list of event occurrences as dictionaries with times
         converted to Django TIME_ZONE settings.
         """
-        # start with all child events, regardless of get_index_children rules.
-        querymodel = resolve_model_string(
-            self.index_query_pagemodel, self._meta.app_label
-        )
-        qs = querymodel.objects.child_of(self).live()
-        event_instances = []
-        for event in qs:
+        # Get all live child event pages
+        events = self.get_index_children()
+    
+        # Initialize the list to hold all calendar events
+        calendar_events = []
+    
+        # Iterate through each event page
+        for event in events:
+            # Get occurrences for this event within the date range
+            # We need to convert date to datetime for the query
+            if isinstance(start, date):
+                from_dt = datetime.combine(start, datetime.min.time())
+            else:
+                from_dt = start
+            
+            if isinstance(end, date):
+                to_dt = datetime.combine(end, datetime.max.time())
+            else:
+                to_dt = end
+        
+            # Get occurrences using the event's query_occurrences method
+            # The method returns a list of tuples: (start_datetime, end_datetime, occurrence_object)
             occurrences = event.query_occurrences(
-                limit=None, from_date=start, to_date=end
+                from_date=from_dt.date() if isinstance(from_dt, datetime) else from_dt,
+                limit=None
             )
+        
             for occurrence in occurrences:
-                local_start = timezone.localtime(value=occurrence[0])
-                local_end = None
-                if occurrence[1]:
-                    local_end = timezone.localtime(value=occurrence[1])
-                event_data = {
+                start_dt = occurrence[0]
+                end_dt = occurrence[1]
+            
+                # Convert to Django's TIME_ZONE if it's not already in that timezone
+                if timezone.is_naive(start_dt):
+                    start_dt = timezone.make_aware(start_dt)
+                if timezone.is_naive(end_dt):
+                    end_dt = timezone.make_aware(end_dt)
+            
+                # Convert to Django's configured timezone
+                django_tz = timezone.get_current_timezone()
+                start_dt = start_dt.astimezone(django_tz)
+                end_dt = end_dt.astimezone(django_tz)
+            
+                # Create the event dictionary
+                event_dict = {
                     "title": event.title,
-                    "start": local_start.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                    "end": (
-                        local_end.strftime("%Y-%m-%dT%H:%M:%S%z")
-                        if local_end
-                        else ""
-                    ),
-                    "description": "",
+                    "start": start_dt.isoformat(),
+                    "end": end_dt.isoformat(),
+                    "url": event.url,
+                    "color": getattr(event, 'calendar_color', None),
                 }
-                if event.url:
-                    event_data["url"] = event.url
-                if event.calendar_color:
-                    event_data["color"] = event.calendar_color
-                event_instances.append(event_data)
-        return event_instances
+            
+                # Only add events that fall within the requested range
+                if start_dt.replace(tzinfo=None) <= to_dt and end_dt.replace(tzinfo=None) >= from_dt.replace(tzinfo=None) if isinstance(from_dt, datetime) else start_dt.date() >= start:
+                    calendar_events.append(event_dict)
+    
+        return calendar_events
 
 
 class CoderedEventOccurrence(Orderable, BaseOccurrence):
