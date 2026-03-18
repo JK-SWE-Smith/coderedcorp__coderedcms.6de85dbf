@@ -1820,11 +1820,11 @@ class CoderedStreamFormMixin(StreamFormMixin):
 
     @staticmethod
     def get_submission_class():
-        return FormSubmission
+        return CoderedSessionFormSubmission
 
     @staticmethod
     def get_session_submission_class():
-        return CoderedSessionFormSubmission
+        return FormSubmission
 
 
 class CoderedStreamFormPage(
