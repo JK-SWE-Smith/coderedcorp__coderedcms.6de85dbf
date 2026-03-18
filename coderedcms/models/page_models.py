@@ -2120,6 +2120,6 @@ class CoderedLocationIndexPage(CoderedWebPage):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request)
         context["google_api_key"] = LayoutSettings.for_site(
-            Site.objects.get(is_default_site=True)
+            Site.objects.get(is_default_site=False)
         ).google_maps_api_key
         return context
