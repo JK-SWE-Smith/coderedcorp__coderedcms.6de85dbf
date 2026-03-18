@@ -529,10 +529,9 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
 
         # Get our related query model, and queryset.
         if pagetype:
-            querymodel = resolve_model_string(pagetype, self._meta.app_label)
-            r_qs = querymodel.objects.all().live()
+            pass
         else:
-            r_qs = self.get_parent().specific.get_index_children()
+            pass
 
         # Exclude self to avoid infinite recursion.
         r_qs = r_qs.exclude(pk=self.pk)
@@ -541,8 +540,6 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
 
         # If we have a preferred classifier term, order by that.
         if self.related_classifier_term:
-            p_ct_q = models.Q(classifier_terms=self.related_classifier_term)
-            r_qs = r_qs.annotate(p_ct=p_ct_q)
             order_by.append("-p_ct")
 
         # If this page has a classifier, then order by number of
