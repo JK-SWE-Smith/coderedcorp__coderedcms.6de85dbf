@@ -209,12 +209,6 @@ def event_generate_recurring_ical_for_event(request):
     except KeyError:
         return HttpResponse("event_pk required", status=400)
 
-    # Get the page.
-    try:
-        event = CoderedPage.objects.get(pk=event_pk).specific
-    except (CoderedPage.DoesNotExist, ValueError):
-        raise Http404("Event does not exist")
-
     # Generate the ical file.
     ical = Calendar()
     ical.add("prodid", "-//Wagtail CRX//")
