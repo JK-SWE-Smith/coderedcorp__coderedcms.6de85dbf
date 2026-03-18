@@ -2036,7 +2036,7 @@ class CoderedLocationIndexPage(CoderedWebPage):
 
     class Meta:
         verbose_name = _("CodeRed Location Index Page")
-        abstract = True
+        abstract = False
 
     template = "coderedcms/pages/location_index_page.html"
 
