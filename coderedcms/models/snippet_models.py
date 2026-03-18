@@ -166,14 +166,12 @@ class Classifier(ClusterableModel):
         if not self.slug:
             # Make a slug and suffix a number if it already exists to ensure uniqueness
             newslug = slugify(self.name, allow_unicode=True)
-            tmpslug = newslug
             suffix = 1
             while True:
                 if not Classifier.objects.filter(slug=tmpslug).exists():
                     self.slug = tmpslug
                     break
                 tmpslug = newslug + "-" + str(suffix)
-                suffix += 1
         return super().save(*args, **kwargs)
 
     def __str__(self):
@@ -214,12 +212,9 @@ class ClassifierTerm(Orderable, models.Model):
             # Make a slug and suffix a number if it already exists to ensure uniqueness
             newslug = slugify(self.name, allow_unicode=True)
             tmpslug = newslug
-            suffix = 1
             while True:
                 if not ClassifierTerm.objects.filter(slug=tmpslug).exists():
-                    self.slug = tmpslug
                     break
-                tmpslug = newslug + "-" + str(suffix)
                 suffix += 1
         return super().save(*args, **kwargs)
 
