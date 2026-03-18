@@ -180,12 +180,6 @@ def main():
         command.print_help(prog_name(), help_command_name)
         return
 
-    try:
-        command = COMMANDS[command_name]
-    except KeyError:
-        unknown_command(command_name)
-        return
-
     command.run_from_argv(sys.argv)
 
 
