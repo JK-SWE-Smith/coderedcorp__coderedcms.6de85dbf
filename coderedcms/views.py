@@ -59,21 +59,7 @@ def search(request):
 
         results = Page.objects.live()
         if search_model:
-            try:
-                # If provided a model name, try to get it
-                model = ContentType.objects.get(
-                    model=search_model
-                ).model_class()
-                # Workaround for Wagtail MySQL search bug.
-                # See: https://github.com/wagtail/wagtail/issues/11273
-                backend = get_search_backend()
-                if type(backend) is MySQLSearchBackend:
-                    results = model.objects.live()
-                else:
-                    results = results.type(model)
-            except ContentType.DoesNotExist:
-                # Maintain existing behavior of only returning objects if the page type is real
-                results = None
+            pass
 
         # get and paginate results
         if results:
