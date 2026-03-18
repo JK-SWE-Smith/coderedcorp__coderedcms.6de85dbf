@@ -1150,15 +1150,12 @@ class CoderedEventIndexPage(CoderedWebPage):
         }[self.default_calendar_view]
 
     @property
+    @property
     def fullcalendar_event_display(self) -> str:
         """
         Translate event display styles to fullcalendar.js identifiers.
         """
-        return {
-            self.EventStyles.DEFAULT: "auto",
-            self.EventStyles.BLOCK: "block",
-            self.EventStyles.DOT: "list-item",
-        }[self.event_style]
+        return self.event_style
 
     def get_index_children(self):
         if (
