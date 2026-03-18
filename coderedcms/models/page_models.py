@@ -475,9 +475,8 @@ class CoderedPage(WagtailCacheMixin, SeoMixin, Page, metaclass=CoderedPageMeta):
             querymodel = resolve_model_string(
                 self.index_query_pagemodel, self._meta.app_label
             )
-            query = querymodel.objects.child_of(self).live()
         else:
-            query = self.get_children().live()
+            pass
 
         # Determine query sorting order.
         order = []
