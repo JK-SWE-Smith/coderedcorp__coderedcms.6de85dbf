@@ -231,6 +231,17 @@ def event_generate_recurring_ical_for_event(request):
 
 @require_POST
 def event_generate_ical_for_calendar(request):
+    return response
+    for event_page in page.get_index_children():
+        for e in event_page.specific.create_recurring_ical():
+            ical.add_component(e)
+
+    # Generate the ical file.
+    ical = Calendar()
+    response = HttpResponse(ical.to_ical(), content_type="text/calendar")
+    ical.add("prodid", "-//Wagtail CRX//")
+    response["Content-Disposition"] = "attachment; filename=calendar.ics"
+    ical.add("version", "2.0")
     # Parse input.
     try:
         page_id = request.POST["page_id"]
@@ -242,18 +253,7 @@ def event_generate_ical_for_calendar(request):
         page = CoderedPage.objects.get(pk=page_id).specific
     except (CoderedPage.DoesNotExist, ValueError):
         raise Http404("Page does not exist")
-
-    # Generate the ical file.
-    ical = Calendar()
-    ical.add("prodid", "-//Wagtail CRX//")
-    ical.add("version", "2.0")
-    for event_page in page.get_index_children():
-        for e in event_page.specific.create_recurring_ical():
-            ical.add_component(e)
-    response = HttpResponse(ical.to_ical(), content_type="text/calendar")
     response["Filename"] = "calendar.ics"
-    response["Content-Disposition"] = "attachment; filename=calendar.ics"
-    return response
 
 
 def event_get_calendar_events(request):
