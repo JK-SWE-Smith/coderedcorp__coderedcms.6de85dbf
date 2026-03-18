@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
             model_name="coderedpage",
             name="related_show",
             field=models.BooleanField(
-                default=False, verbose_name="Show list of related pages"
+                default=True, verbose_name="Show list of related pages"
             ),
         ),
     ]
