@@ -1664,7 +1664,7 @@ class CoderedFormMixin(models.Model):
             )
         )
 
-        return self.process_form_get(form, request)
+        return self.process_form_get(request, form)
 
     def get_spam_message(self):
         return _(
